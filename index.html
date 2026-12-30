@@ -109,13 +109,15 @@
     .pub {
       display: flex;
       gap: 16px;
-      align-items: flex-start;
-      margin: 18px 0;
+      align-items: center;
+      scroll-margin-top: 20px;
+      margin: 24px 0;
     }
     .pub-image {
       flex: 0 0 160px;
     }
-    .pub-image img {
+    .pub-image img, .pub-image svg {
+      display: block;
       width: 160px;
       height: auto;
       border-radius: 8px;
@@ -125,6 +127,14 @@
     .pub-meta { margin-top: 4px; color: var(--muted); font-size: 0.95rem; }
     .pub-links { margin-top: 6px; font-size: 0.95rem; }
     .pub-links a:not(:last-child)::after { content: " | "; color: var(--muted); }
+    .pub-meta strong { color: var(--text); }
+    .pub-meta sup { font-size: 0.8em; line-height: 0; }
+    .pub-note { color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 820px) {
+      .pub { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .pub-image { flex: none; }
+      .pub-image img, .pub-image svg { width: 205px; max-width: 100%; }
+    }
     /* Co-authors: simple list or grid */
     .coauthors-list { list-style: none; padding-left: 0; }
     .coauthors-list li { margin-bottom: 6px; }
@@ -191,35 +201,40 @@
         where I am pursuing a B.S. in Mathematics and Computer Science.
       </p>
       <p class="lang-zh">
-        我是刘翱瑜，<a href="https://www.yingcai.uestc.edu.cn/en/">电子科技大学英才学院</a>、
-        <a href="https://en.uestc.edu.cn/">电子科技大学</a>本科生，攻读数理基础科学学士学位。
+        我是刘翱瑜，<a href="https://en.uestc.edu.cn/">电子科技大学</a><a href="https://www.yingcai.uestc.edu.cn/en/">英才实验学院</a>数理基础科学专业本科生。
       </p>
       <p class="lang-en">
-        By the time of my sophomore year, my research focused on low-level computer vision.
-        I work under the guidance of <a href="https://liushuaicheng.org">Prof. Shuaicheng Liu</a> in the
+        My research focuses on <strong>generative image restoration and image quality enhancement</strong>, particularly single-image HDR reconstruction.
+        I work under the guidance of <a href="https://liushuaicheng.org">Prof. Shuaicheng Liu</a> and <a href="https://faculty.uestc.edu.cn/zengbing/zh_CN/index.htm">Prof. Bing Zeng</a> in the
         <a href="https://www.sice.uestc.edu.cn/kxyj/kytd/xxgcx/txclyjtd.htm">Image Processing Lab</a> at UESTC.
-        During this period, I am fortunate to work closely with <a href="https://liuzhen03.github.io/">Dr. Zhen Liu</a>.
+        I also work closely with <a href="https://liuzhen03.github.io/">Dr. Zhen Liu</a>.
       </p>
       <p class="lang-en">
-        I also have practical experience in research computing operations and currently serve as the administrator of two 8-GPU RTX 4090 servers. My research interests are now expanding from low-level computer vision toward embodied intelligence, with a particular focus on manipulation and vision-language-action models.
+        In <a href="#expocm">ExpoCM</a>, we use exposure-aware consistency trajectories to recover highlight detail and suppress shadow noise in a single step. In <a href="#genhdr">GenHDR</a>, we adapt a pretrained generative model with LoRA and use local uncertainty to guide reconstruction.
       </p>
       <p class="lang-en">
-        GPA: 3.8/4.0. CET-4: 602. CET-6: 582.
+        I also study robot manipulation, including asynchronous execution of vision-language-action models and equivariant policies. I manage two research servers, each equipped with eight RTX 4090 GPUs.
+      </p>
+      <p class="lang-en">
+        GPA: 3.81/4.0. CET-4: 602. CET-6: 582.
       </p>
       <p class="lang-en">
         <a href="files/SelfIntro.pdf">Self Introduction</a>
       </p>
       <p class="lang-zh">
-        自大二起，我的研究集中在low-level计算机视觉。我在电子科技大学
+        我主要研究<strong>生成式图像复原与画质增强</strong>，重点关注单幅图像 HDR 重建。我在电子科技大学
         <a href="https://www.sice.uestc.edu.cn/kxyj/kytd/xxgcx/txclyjtd.htm">图像处理实验室</a>
-        <a href="https://liushuaicheng.org">刘帅成教授</a>的指导下工作，并有幸与
+        <a href="https://liushuaicheng.org">刘帅成教授</a>和<a href="https://faculty.uestc.edu.cn/zengbing/zh_CN/index.htm">曾兵教授</a>的指导下开展研究，并与
         <a href="https://liuzhen03.github.io/">刘震博士</a>密切合作。
       </p>
       <p class="lang-zh">
-        我也具有科研计算平台的运维经验，目前负责管理两台 8 卡 RTX 4090 服务器。当前，我的研究兴趣正从 low-level computer vision 拓展至具身智能方向，并重点学习 manipulation 与 vision-language-action models。
+        在 <a href="#expocm">ExpoCM</a> 中，我们通过曝光感知的一致性轨迹，一步恢复高光细节并抑制暗部噪声。在 <a href="#genhdr">GenHDR</a> 中，我们通过 LoRA 微调预训练生成模型，利用局部不确定性引导图像重建。
       </p>
       <p class="lang-zh">
-        绩点：3.8/4.0。CET-4：602；CET-6：582。
+        我也研究机器人操作中的视觉语言动作模型异步执行与等变策略，并负责两台 8 卡 RTX 4090 科研服务器的运维。
+      </p>
+      <p class="lang-zh">
+        绩点：3.81/4.0。CET-4：602；CET-6：582。
       </p>
       <p class="lang-zh">
         <a href="files/SelfIntro.pdf">自我介绍</a>
@@ -229,10 +244,10 @@
     <section id="news">
       <h2><span class="lang-en">News</span><span class="lang-zh">新闻</span></h2>
       <ul>
-        <li class="lang-en"><strong>2026</strong>: Our work <em>Unleashing Pretrained Generative Priors for Single-Image HDR Reconstruction via Uncertainty-Routed Attention</em> is in submission to <strong>SIGGRAPH Asia / ACM TOG</strong>.</li>
-        <li class="lang-zh"><strong>2026</strong>：我们的工作 <em>Unleashing Pretrained Generative Priors for Single-Image HDR Reconstruction via Uncertainty-Routed Attention</em> 正在投稿 <strong>SIGGRAPH Asia / ACM TOG</strong>。</li>
-        <li class="lang-en"><strong>2026</strong>: Our paper <em>ExpoCM: Exposure-Aware One-Step Generative Single-Image HDR Reconstruction</em> is accepted to <strong>CVPR 2026</strong>.</li>
-        <li class="lang-zh"><strong>2026</strong>：我们的论文 <em>ExpoCM: Exposure-Aware One-Step Generative Single-Image HDR Reconstruction</em> 被 <strong>CVPR 2026</strong> 接收。</li>
+        <li class="lang-en"><strong>2026</strong> &middot; Our latest work covers single-image HDR reconstruction (<a href="#genhdr">GenHDR</a>) and robot manipulation (<a href="#sg-rtc">SG-RTC</a> and <a href="#self">SELF</a>).</li>
+        <li class="lang-zh"><strong>2026</strong> · 近期工作包括单幅图像 HDR 重建（<a href="#genhdr">GenHDR</a>）与机器人操作（<a href="#sg-rtc">SG-RTC</a>、<a href="#self">SELF</a>）。</li>
+        <li class="lang-en"><strong>2026</strong> &middot; <a href="#expocm">ExpoCM</a> was published at <strong>CVPR 2026</strong>.</li>
+        <li class="lang-zh"><strong>2026</strong> · <a href="#expocm">ExpoCM</a> 发表于 <strong>CVPR 2026</strong>。</li>
         <li class="lang-en"><strong>2025</strong>: I received the University Special Scholarship from the University of Electronic Science and Technology of China.</li>
         <li class="lang-zh"><strong>2025</strong>：获得电子科技大学校专项奖学金。</li>
       </ul>
@@ -241,34 +256,94 @@
     <section id="publications">
       <h2><span class="lang-en">Publications</span><span class="lang-zh">论文</span></h2>
 
-      <div class="pub">
-        <div class="pub-image">
-          <img src="images/publications/GenHDR.png" alt="GenHDR uncertainty-routed attention">
-        </div>
-        <div class="pub-body">
-          <div class="pub-title">
-            Unleashing Pretrained Generative Priors for Single-Image HDR Reconstruction via Uncertainty-Routed Attention
-          </div>
-          <div class="pub-meta">Aoyu Liu, Zhen Liu, Ziyi Wang, Bing Zeng, Shuaicheng Liu</div>
-          <div class="pub-meta"><em>ACM Transactions on Graphics (TOG), SIGGRAPH Asia</em>, in submission</div>
-        </div>
-      </div>
+      <p class="pub-note"><span class="lang-en">* Equal contribution</span><span class="lang-zh">* 共同第一作者</span></p>
 
-      <div class="pub">
+      <article class="pub" id="expocm">
         <div class="pub-image">
-          <img src="images/publications/expocm.png" alt="ExpoCM pipeline">
+          <img loading="lazy" src="images/publications/expocm.png" alt="ExpoCM pipeline">
         </div>
         <div class="pub-body">
-          <div class="pub-title">
-            <a href="https://arxiv.org/html/2605.02464v1">ExpoCM: Exposure-Aware One-Step Generative Single-Image HDR Reconstruction</a>
-          </div>
-          <div class="pub-meta">Aoyu Liu, Zhen Liu, Ziyi Wang, Dian Chen, Bing Zeng, Shuaicheng Liu</div>
-          <div class="pub-meta"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 2026</div>
+          <div class="pub-title"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_ExpoCM_Exposure-Aware_One-Step_Generative_Single-Image_HDR_Reconstruction_CVPR_2026_paper.pdf">ExpoCM: Exposure-Aware One-Step Generative Single-Image HDR Reconstruction</a></div>
+          <div class="pub-meta"><strong>Aoyu Liu</strong><sup>*</sup>, Zhen Liu<sup>*</sup>, Ziyi Wang, Dian Chen, Bing Zeng, Shuaicheng Liu</div>
+          <div class="pub-meta"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition</em> (<strong>CVPR 2026</strong>)</div>
           <div class="pub-links">
-            <a href="https://arxiv.org/html/2605.02464v1">arXiv</a>
+            <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_ExpoCM_Exposure-Aware_One-Step_Generative_Single-Image_HDR_Reconstruction_CVPR_2026_paper.pdf">PDF</a>
+            <a href="https://arxiv.org/abs/2605.02464">arXiv</a>
+            <a href="https://github.com/AoyuLiu01/ExpoCM">GitHub</a>
           </div>
         </div>
-      </div>
+      </article>
+
+      <article class="pub" id="genhdr">
+        <div class="pub-image">
+          <img loading="lazy" src="images/publications/GenHDR.png" alt="GenHDR uncertainty-routed attention">
+        </div>
+        <div class="pub-body">
+          <div class="pub-title">GenHDR: Uncertainty-Routed Generative Priors for Single-Image HDR Reconstruction</div>
+          <div class="pub-meta">Zhen Liu<sup>*</sup>, <strong>Aoyu Liu</strong><sup>*</sup>, Ziyi Wang, Youwei Li, Guanghua Pan, Bing Zeng, Shuaicheng Liu</div>
+          <div class="pub-meta"><em class="lang-en">Under review</em><em class="lang-zh">审稿中</em></div>
+        </div>
+      </article>
+
+      <article class="pub" id="sg-rtc">
+        <div class="pub-image">
+          <svg viewBox="0 0 320 170" role="img" aria-label="A visual subgoal guides state prediction and action generation" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#486787" stroke-width="3" stroke-linejoin="round">
+              <rect x="107" y="4" width="106" height="70" rx="5" fill="#f4f7fb"/>
+              <path d="M116 62h88" stroke="#b6c6d6"/>
+              <path fill="#ffdda9" stroke="#c08437" d="M144 41h32v20h-32z"/>
+              <path d="M160 5v16m-21 32V30h42v23" stroke-width="6"/>
+              <path d="M147 20h26v10h-26z" fill="#486787"/>
+              <path d="M98 41H72v70m150-70h26v70" stroke-dasharray="6 4"/>
+              <path d="M65 103l7 9 7-9m162 0 7 9 7-9M140 140h37l-9-7m9 7-9 7"/>
+            </g>
+            <g text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#293f59">
+              <text x="160" y="96" font-weight="600">Subgoal</text>
+              <text x="72" y="134">State</text><text x="72" y="156">prediction</text>
+              <text x="248" y="134">Action</text><text x="248" y="156">generation</text>
+            </g>
+          </svg>
+        </div>
+        <div class="pub-body">
+          <div class="pub-title">SG-RTC: Learning Visual Subgoal Guidance for Asynchronous Execution of Vision-Language-Action Models</div>
+          <div class="pub-meta"><strong>Aoyu Liu</strong><sup>*</sup>, Zhen Liu<sup>*</sup>, Bo Yang, Yan Sun, Bing Zeng, Shuaicheng Liu</div>
+          <div class="pub-meta"><em class="lang-en">Under review</em><em class="lang-zh">审稿中</em></div>
+        </div>
+      </article>
+
+      <article class="pub" id="self">
+        <div class="pub-image">
+          <svg viewBox="0 0 320 170" role="img" aria-label="A gripper pose transforms with the object under a rigid motion" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <g id="grasp-frame" stroke-width="2.5" stroke-linejoin="round">
+                <g stroke="#b77a2f">
+                  <path d="M-28 0 0-14 28 0 0 14Z" fill="#ffe8bd"/>
+                  <path d="M-28 0 0 14V46L-28 32Z" fill="#f8cd89"/>
+                  <path d="M28 0 0 14V46L28 32Z" fill="#e7b266"/>
+                </g>
+                <g stroke="#365673" fill="none">
+                  <path d="M0-67v20M-37 13v-50h74v50" stroke-width="8"/>
+                  <path d="M-17-53h34v16h-34z" fill="#729bb9"/>
+                </g>
+                <g stroke-width="3" fill="none">
+                  <path d="M-28 32v-37l-4 8m4-8 4 8" stroke="#3866c2"/>
+                  <path d="M-28 32l32 16-9 0m9 0-6-7" stroke="#c7544c"/>
+                  <path d="M-28 32l-31 16 9 0m-9 0 6-7" stroke="#638a9c"/>
+                </g>
+              </g>
+            </defs>
+            <use href="#grasp-frame" transform="translate(68 88)"/>
+            <use href="#grasp-frame" transform="translate(242 92) rotate(30)"/>
+            <path d="M122 85q32-32 68 0l-14-2m14 2-4-14" stroke="#486787" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <text x="156" y="53" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#293f59">SE(3)</text>
+          </svg>
+        </div>
+        <div class="pub-body">
+          <div class="pub-title">SELF: SE(3)-Equivariant Latent Flow Policy for Robot Manipulation</div>
+          <div class="pub-meta">Zhen Liu, <strong>Aoyu Liu</strong>, Qinglun Zhang, Haipeng Li, Bing Zeng, Shuaicheng Liu</div>
+          <div class="pub-meta"><em class="lang-en">Under review</em><em class="lang-zh">审稿中</em></div>
+        </div>
+      </article>
     </section>
 
     <section id="coauthors">
@@ -300,6 +375,7 @@
         var target = lang === 'zh' ? 'zh' : 'en';
         toggleNodes(enNodes, target !== 'en');
         toggleNodes(zhNodes, target !== 'zh');
+        document.documentElement.lang = target === 'zh' ? 'zh-CN' : 'en';
         body.setAttribute('data-lang', target);
 
         for (var i = 0; i < btns.length; i += 1) {
